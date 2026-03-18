@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="SkylifeAR"/>
+  <meta name="theme-color" content="#0a0e1a"/>
+  <title>Skylife AR 장비관리</title>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="apple-touch-icon" href="icons/icon-192.png"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- ── 앱 셸 ── -->
+<div id="app">
+
+  <!-- 상단 네비바 -->
+  <header id="navbar" class="navbar hidden">
+    <button id="btn-back" class="nav-btn hidden">&#8592;</button>
+    <h1 id="nav-title">Skylife AR</h1>
+    <button id="btn-action" class="nav-btn hidden"></button>
+  </header>
+
+  <!-- 페이지 컨테이너 -->
+  <main id="page"></main>
+
+  <!-- 하단 탭바 -->
+  <nav id="tabbar" class="tabbar hidden">
+    <button class="tab-btn" data-tab="home">
+      <span class="tab-icon">🏠</span><span class="tab-label">홈</span>
+    </button>
+    <button class="tab-btn" data-tab="floorplan">
+      <span class="tab-icon">🗺️</span><span class="tab-label">도면</span>
+    </button>
+    <button class="tab-btn" data-tab="camera">
+      <span class="tab-icon">📷</span><span class="tab-label">스캔</span>
+    </button>
+    <button class="tab-btn" data-tab="history">
+      <span class="tab-icon">📋</span><span class="tab-label">이력</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ── 모달 ── -->
+<div id="modal-overlay" class="modal-overlay hidden">
+  <div id="modal-box" class="modal-box"></div>
+</div>
+
+<!-- ── 토스트 ── -->
+<div id="toast" class="toast hidden"></div>
+
+<!-- 라이브러리 -->
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+
+<!-- 앱 모듈 -->
+<script src="js/data.js"></script>
+<script src="js/db.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/floorplan.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
